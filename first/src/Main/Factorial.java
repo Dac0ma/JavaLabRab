@@ -1,6 +1,8 @@
+package Main;
+
 import java.math.BigInteger;
 
-public class factorial {
+public class Factorial {
     public static long factorialLong(int n){
         if (n < 0) {
             throw new IllegalArgumentException("Факториал не определен для отрицательных чисел");
@@ -18,5 +20,9 @@ public class factorial {
             return BigInteger.ONE;
         }
         return BigInteger.valueOf(n).multiply(factorialBig(n - 1));
+    }
+    static void output() {
+        System.out.println(factorialBig(4));
+        System.out.println(factorialLong(5));
     }
 }

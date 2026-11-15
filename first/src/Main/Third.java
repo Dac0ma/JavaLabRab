@@ -1,4 +1,6 @@
-public class third {
+package Main;
+
+public class Third {
     static void generateSubsets(int[] values, int index, int[] current, int currentSize){
         if (index == values.length){
             System.out.print("{");
