@@ -26,7 +26,6 @@ public class OneRound {
             }
         }
 
-        // Если максимум уже в конце, выводим 0 раундов (или 1, в зависимости от трактовки)
         if (maxPos == n - 1) {
             System.out.println("Максимум уже в конце, раундов: 0");
             printArray(arr);
@@ -36,10 +35,8 @@ public class OneRound {
         int round = 0;
         boolean maxAtEnd = false;
 
-        // Выполняем раунды (проходы), пока максимум не окажется в конце
         while (!maxAtEnd) {
             round++;
-            // Один проход слева направо
             for (int j = 0; j < n - 1; j++) {
                 if (arr[j] > arr[j + 1]) {
                     int temp = arr[j];
@@ -51,7 +48,6 @@ public class OneRound {
             System.out.print("Раунд " + round + ": ");
             printArray(arr);
 
-            // Проверяем, оказался ли максимум в конце
             if (arr[n - 1] == maxElement) {
                 maxAtEnd = true;
             }

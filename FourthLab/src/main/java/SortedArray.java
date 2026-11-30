@@ -40,7 +40,6 @@ public class SortedArray {
 
 }
 
-// Класс, инкапсулирующий логику работы с отсортированным массивом
 class SortedArrayMethods {
     private int[] data;
     private int size;
@@ -50,7 +49,6 @@ class SortedArrayMethods {
         this.size = 0;
     }
 
-    // Поиск индекса элемента (бинарный поиск)
     private int binarySearch(int value) {
         int left = 0, right = size - 1;
         while (left <= right) {
@@ -59,7 +57,7 @@ class SortedArrayMethods {
             if (data[mid] < value) left = mid + 1;
             else right = mid - 1;
         }
-        return -(left + 1); // Возвращает точку вставки, если не найдено
+        return -(left + 1);
     }
 
     public void add(int value) {
@@ -69,10 +67,9 @@ class SortedArrayMethods {
             data = newData;
         }
         int index = binarySearch(value);
-        if (index >= 0) return; // Значение уже есть (уникальность)
+        if (index >= 0) return;
 
         int insertPos = -index - 1;
-        // Сдвигаем элементы вправо, чтобы освободить место
         System.arraycopy(data, insertPos, data, insertPos + 1, size - insertPos);
         data[insertPos] = value;
         size++;
@@ -84,28 +81,23 @@ class SortedArrayMethods {
 
     public void remove(int value) {
         int index = binarySearch(value);
-        if (index < 0) return; // Нет такого элемента
-        // Сдвигаем элементы влево
+        if (index < 0) return;
         System.arraycopy(data, index + 1, data, index, size - index - 1);
         size--;
     }
 
     public int countRange(int l, int r) {
-        // Находим левую границу диапазона (первый элемент >= l)
         int leftIndex = binarySearch(l);
         if (leftIndex < 0) leftIndex = -leftIndex - 1;
         else {
-            // Если нашли, идем влево до первого вхождения (на случай дубликатов, хотя их нет, но для надежности)
             while (leftIndex > 0 && data[leftIndex - 1] == l) leftIndex--;
         }
 
-        // Находим правую границу диапазона (первый элемент > r)
         int rightIndex = binarySearch(r);
         if (rightIndex < 0) rightIndex = -rightIndex - 1;
         else {
-            // Если нашли, идем вправо до последнего вхождения
             while (rightIndex < size - 1 && data[rightIndex + 1] == r) rightIndex++;
-            rightIndex++; // Сдвигаем на 1, так как rightIndex включает сам элемент r
+            rightIndex++;
         }
 
         return rightIndex - leftIndex;

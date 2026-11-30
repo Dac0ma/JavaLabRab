@@ -19,11 +19,9 @@ public class BubbleSort {
             boolean swapped = false;
             passes++;
 
-            // Проходим по неотсортированной части
             for (int j = 0; j < n - 1 - i; j++) {
                 comparisons++;
                 if (arr[j] > arr[j + 1]) {
-                    // Меняем местами
                     int temp = arr[j];
                     arr[j] = arr[j + 1];
                     arr[j + 1] = temp;
@@ -32,18 +30,14 @@ public class BubbleSort {
                 }
             }
 
-            // Если обменов не было, досрочно прерываем
             if (!swapped) {
                 break;
             }
         }
-
-        // Вывод
         for (int i = 0; i < n; i++) {
             System.out.print(arr[i] + (i == n - 1 ? "" : " "));
         }
         System.out.println();
         System.out.println("обменов " + swaps + ", проходов " + passes);
-        // Количество сравнений по заданию выводить не нужно, но мы его посчитали
     }
 }
